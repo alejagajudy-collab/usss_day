@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Chronicles — Hubby &amp; Wifey</title>
+<meta name="description" content="A love letter, told in chapters.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Live region for a11y announcements -->
+<div class="sr-only" aria-live="polite" id="a11yAnnouncer"></div>
+
+<!-- ============ CANVAS BACKGROUNDS ============ -->
+<canvas id="starsCanvas" aria-hidden="true"></canvas>
+<canvas id="heartsCanvas" aria-hidden="true"></canvas>
+<div id="cursorGlow" aria-hidden="true"></div>
+
+<!-- ============ CHAPTER 0 — LOADING SCREEN ============ -->
+<section id="loadingScreen" class="chapter" aria-label="Loading">
+  <div class="loading-inner">
+    <div class="heartbeat-icon" aria-hidden="true">
+      <i class="fa-solid fa-heart"></i>
+    </div>
+    <h1 class="loading-title">Love Chronicles</h1>
+    <p class="loading-subtitle">Loading our beautiful story&hellip;</p>
+    <div class="loading-bar"><div class="loading-bar-fill" id="loadingFill"></div></div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 1 — WELCOME ============ -->
+<section id="welcomeScreen" class="chapter hidden" aria-label="Welcome">
+  <div class="floating-hearts-layer" aria-hidden="true"></div>
+  <div class="welcome-inner">
+    <p class="eyebrow">Chapter One</p>
+    <h1 class="welcome-title">Love Chronicles</h1>
+    <p class="names"><span>Hubby</span> <i class="fa-solid fa-heart pulse"></i> <span>Wifey</span></p>
+    <p class="welcome-subtitle">Every love story is beautiful,<br>but ours is my favorite.</p>
+    <button class="btn btn-glow" id="beginJourneyBtn">
+      <span>Begin Our Journey</span>
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 2 — ENVELOPE ============ -->
+<section id="envelopeScreen" class="chapter hidden" aria-label="A letter for you">
+  <div class="envelope-wrap">
+    <p class="eyebrow">Chapter Two</p>
+    <h2 class="chapter-title">A Letter For You</h2>
+    <button class="envelope" id="envelopeBtn" aria-label="Open the envelope to read your letter">
+      <div class="envelope-back"></div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-seal"><i class="fa-solid fa-heart"></i></div>
+      <div class="envelope-paper"></div>
+      <div class="envelope-front"></div>
+    </button>
+    <p class="envelope-hint">tap the envelope to open</p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 3 — LOVE LETTER ============ -->
+<section id="letterScreen" class="chapter hidden" aria-label="Love letter">
+  <div class="letter-paper">
+    <div class="letter-scroll">
+      <p class="letter-line" data-text="Dear Wifey,"></p>
+      <p class="letter-line" data-text="Every day with you has become one of the greatest blessings in my life."></p>
+      <p class="letter-line" data-text="You have filled my days with laughter, comfort, love, and unforgettable memories."></p>
+      <p class="letter-line" data-text="Thank you for believing in me, supporting me, and making ordinary moments feel extraordinary."></p>
+      <p class="letter-line" data-text="Whenever life becomes difficult, I find strength because I know I have you beside me."></p>
+      <p class="letter-line" data-text="I may not always find the perfect words, but my heart will always choose you."></p>
+      <p class="letter-line" data-text="No matter what happens tomorrow, I promise to keep loving you, respecting you, and standing beside you through every chapter of our lives."></p>
+      <p class="letter-line" data-text="You are my safe place."></p>
+      <p class="letter-line" data-text="My happiness."></p>
+      <p class="letter-line" data-text="My greatest blessing."></p>
+      <p class="letter-line" data-text="My forever."></p>
+      <p class="letter-line" data-text="I love you more than yesterday, and less than tomorrow."></p>
+      <p class="letter-signature" data-text="Forever yours, Hubby ❤️"></p>
+    </div>
+    <button class="btn btn-outline" id="skipLetterBtn">Skip</button>
+  </div>
+  <button class="btn btn-glow chapter-continue hidden" id="afterLetterBtn">
+    <span>Continue Our Story</span><i class="fa-solid fa-arrow-right"></i>
+  </button>
+</section>
+
+<!-- ============ CHAPTER 4 — GALLERY ============ -->
+<section id="galleryScreen" class="chapter hidden" aria-label="Memory gallery">
+  <p class="eyebrow">Chapter Three</p>
+  <h2 class="chapter-title">Our Memories</h2>
+  <div class="gallery-grid" id="galleryGrid"></div>
+  <button class="btn btn-glow chapter-continue" id="afterGalleryBtn">
+    <span>Continue Our Story</span><i class="fa-solid fa-arrow-right"></i>
+  </button>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+  <figure class="lightbox-figure">
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+
+<!-- ============ CHAPTER 5 — TIMER ============ -->
+<section id="timerScreen" class="chapter hidden" aria-label="Relationship timer">
+  <p class="eyebrow">Chapter Four</p>
+  <h2 class="chapter-title">We've Been Together</h2>
+  <p class="timer-since">since July 24, 2025</p>
+  <div class="timer-grid" id="timerGrid">
+    <div class="timer-unit"><span class="timer-value" id="tYears">00</span><span class="timer-label">Years</span></div>
+    <div class="timer-unit"><span class="timer-value" id="tMonths">00</span><span class="timer-label">Months</span></div>
+    <div class="timer-unit"><span class="timer-value" id="tDays">00</span><span class="timer-label">Days</span></div>
+    <div class="timer-unit"><span class="timer-value" id="tHours">00</span><span class="timer-label">Hours</span></div>
+    <div class="timer-unit"><span class="timer-value" id="tMinutes">00</span><span class="timer-label">Minutes</span></div>
+    <div class="timer-unit"><span class="timer-value" id="tSeconds">00</span><span class="timer-label">Seconds</span></div>
+  </div>
+  <button class="btn btn-glow chapter-continue" id="afterTimerBtn">
+    <span>Continue Our Story</span><i class="fa-solid fa-arrow-right"></i>
+  </button>
+</section>
+
+<!-- ============ CHAPTER 6 — REASONS ============ -->
+<section id="reasonsScreen" class="chapter hidden" aria-label="Reasons I love you">
+  <p class="eyebrow">Chapter Five</p>
+  <h2 class="chapter-title">Reasons I Love You</h2>
+  <p class="reasons-hint">tap a card to flip it</p>
+  <div class="reasons-grid" id="reasonsGrid"></div>
+  <button class="btn btn-glow chapter-continue" id="afterReasonsBtn">
+    <span>Continue Our Story</span><i class="fa-solid fa-arrow-right"></i>
+  </button>
+</section>
+
+<!-- ============ CHAPTER 7 — FINAL SURPRISE ============ -->
+<section id="surpriseScreen" class="chapter hidden" aria-label="One last surprise">
+  <p class="eyebrow">Final Chapter</p>
+  <h2 class="chapter-title">One Last Surprise</h2>
+  <button class="btn btn-glow btn-large" id="surpriseBtn">
+    <span>One Last Surprise</span><i class="fa-solid fa-heart"></i>
+  </button>
+</section>
+
+<canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+
+<div class="finale hidden" id="finaleOverlay" aria-hidden="true">
+  <p class="finale-line" data-text="I Love You"></p>
+  <p class="finale-line finale-sub" data-text="More than yesterday,"></p>
+  <p class="finale-line finale-sub" data-text="Less than tomorrow."></p>
+  <p class="finale-heart">❤️</p>
+  <p class="finale-line finale-sub" data-text="Forever,"></p>
+  <p class="finale-line finale-sub" data-text="Hubby"></p>
+</div>
+
+<!-- ============ CHAPTER 8 — ENDING SCENE ============ -->
+<section id="endingScreen" class="chapter hidden" aria-label="Ending">
+  <canvas id="constellationCanvas" aria-hidden="true"></canvas>
+  <div class="moon" aria-hidden="true"></div>
+  <blockquote class="ending-quote">
+    "Every chapter with you is my favorite story."
+  </blockquote>
+  <button class="btn btn-outline" id="replayBtn"><i class="fa-solid fa-rotate-left"></i> <span>Read Our Story Again</span></button>
+</section>
+
+<!-- ============ FLOATING MUSIC PLAYER ============ -->
+<div class="music-player" id="musicPlayer" aria-label="Music player">
+  <audio id="audioEl" src="music/song.mp3" preload="metadata" loop></audio>
+  <div class="music-art"><i class="fa-solid fa-music"></i></div>
+  <div class="music-info">
+    <p class="music-title">Tibok</p>
+    <p class="music-artist">Earl Agustin</p>
+    <div class="music-progress">
+      <span class="music-time" id="musicCurrent">0:00</span>
+      <input type="range" id="musicSeek" class="music-seek" min="0" max="100" value="0" aria-label="Seek">
+      <span class="music-time" id="musicDuration">0:00</span>
+    </div>
+  </div>
+  <button class="music-btn" id="musicPlayBtn" aria-label="Play music"><i class="fa-solid fa-play"></i></button>
+  <div class="music-volume">
+    <i class="fa-solid fa-volume-low"></i>
+    <input type="range" id="musicVolume" class="music-seek" min="0" max="100" value="60" aria-label="Volume">
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
